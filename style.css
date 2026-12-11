@@ -226,3 +226,67 @@ a:focus-visible {
         transition: none !important;
     }
 }
+
+
+/* Sequential destination highlight */
+
+section:not(#home):target {
+    animation: sectionHighlight 1.8s ease 0.5s;
+}
+
+section:not(#home):target h2 {
+    animation: headingHighlight 1.2s ease 0.8s;
+}
+
+section:not(#home):target p {
+    animation: textHighlight 1.2s ease 1.1s;
+}
+
+@keyframes sectionHighlight {
+    0%, 100% {
+        border-color: #292929;
+        box-shadow: none;
+    }
+
+    40% {
+        border-color: var(--gold);
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.25);
+    }
+}
+
+@keyframes headingHighlight {
+    0%, 100% {
+        color: var(--gold);
+        text-shadow: none;
+    }
+
+    50% {
+        color: #fff4b4;
+        text-shadow: 0 0 15px var(--gold);
+    }
+}
+
+@keyframes textHighlight {
+    0%, 100% {
+        color: var(--muted);
+    }
+
+    50% {
+        color: var(--white);
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    section:not(#home):target,
+    section:not(#home):target h2,
+    section:not(#home):target p {
+        animation: none;
+    }
+
+    section:not(#home):target {
+        border-color: var(--gold);
+    }
+}
+
