@@ -202,3 +202,78 @@ if (typeof gsap !== "undefined") {
         }
     );
 }
+
+
+
+// Scroll reveal animations
+
+if (
+    typeof gsap !== "undefined" &&
+    "IntersectionObserver" in window
+) {
+
+    const scrollMotion = gsap.matchMedia();
+    const revealedSections = new WeakSet();
+
+    scrollMotion.add(
+        "(prefers-reduced-motion: no-preference)",
+        (context) => {
+
+            const sections = document.querySelectorAll(
+                "main > section:not(#home)"
+            );
+
+            context.add("revealSection", (section) => {
+
+                gsap.fromTo(section, {
+                    opacity: 0.45,
+                    y: 24
+                }, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.75,
+                    ease: "power3.out",
+                    clearProps: "opacity,transform"
+                });
+            });
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (
+                            !entry.isIntersecting ||
+                            entry.intersectionRatio < 0.15
+                        ) return;
+
+                        const section = entry.target;
+
+                        revealedSections.add(section);
+                        observer.unobserve(section);
+
+                        // Preserve destination highlights
+
+                        if (
+                            section.matches(":target") ||
+                            section.contains(document.activeElement)
+                        ) return;
+
+                        context.revealSection(section);
+                    });
+                },
+                {
+                    threshold: 0.15
+                }
+            );
+
+            sections.forEach(section => {
+                if (!revealedSections.has(section)) {
+                    observer.observe(section);
+                }
+            });
+
+            return () => observer.disconnect();
+        }
+    );
+}
