@@ -423,3 +423,226 @@ html {
         border-bottom: none;
     }
 }
+
+
+
+/* Premium hero section */
+
+#home.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    min-height: 85vh;
+    padding: 80px 8%;
+    gap: 50px;
+    text-align: left;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 80% 50%,
+            rgba(0, 155, 58, 0.18),
+            transparent 55%
+        ),
+        #09090b;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: heroEntrance 0.9s ease both;
+}
+
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero-eyebrow span {
+    width: 30px;
+    height: 2px;
+    background: var(--gold);
+}
+
+#home.hero h2 {
+    font-size: clamp(48px, 7vw, 110px);
+    line-height: 0.98;
+    letter-spacing: -2px;
+    color: var(--white);
+    margin-bottom: 28px;
+}
+
+.hero-accent {
+    color: var(--gold);
+    text-shadow: 0 0 40px rgba(255, 215, 0, 0.15);
+}
+
+#home.hero p {
+    max-width: 480px;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+#home .hero-actions a {
+    width: auto;
+    min-width: 165px;
+    margin: 0;
+    text-align: center;
+    padding: 16px 24px;
+}
+
+/* Decorative vinyl record */
+
+.hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.record-glow {
+    position: absolute;
+    width: 90%;
+    aspect-ratio: 1;
+    background: rgba(0, 155, 58, 0.2);
+    filter: blur(70px);
+    border-radius: 50%;
+}
+
+.vinyl-record {
+    position: relative;
+    width: min(100%, 480px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid #484848;
+    background:
+        conic-gradient(
+            from 30deg,
+            transparent,
+            rgba(255,255,255,0.12),
+            transparent 30%,
+            transparent 50%,
+            rgba(255,215,0,0.12),
+            transparent 80%
+        ),
+        repeating-radial-gradient(
+            circle,
+            #101010 0px,
+            #101010 2px,
+            #292929 3px,
+            #101010 4px
+        );
+    box-shadow:
+        0 0 60px rgba(0,0,0,0.8),
+        0 0 80px rgba(0,155,58,0.12);
+    display: grid;
+    place-items: center;
+    animation: vinylSpin 25s linear infinite;
+}
+
+.vinyl-label {
+    width: 30%;
+    aspect-ratio: 1;
+    background: var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 5px solid #c5a600;
+}
+
+.vinyl-hole {
+    width: 10%;
+    aspect-ratio: 1;
+    background: #09090b;
+    border-radius: 50%;
+}
+
+/* Hero animations */
+
+@keyframes vinylSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile hero layout */
+
+@media (max-width: 768px) {
+
+    #home.hero {
+        grid-template-columns: 1fr;
+        padding: 60px 24px 40px;
+        gap: 45px;
+        text-align: center;
+    }
+
+    .hero-eyebrow {
+        justify-content: center;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    #home.hero h2 {
+        font-size: clamp(45px, 12vw, 72px);
+        letter-spacing: -1px;
+    }
+
+    #home.hero p {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 15px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #home .hero-actions a {
+        width: min(100%, 260px);
+    }
+
+    .vinyl-record {
+        width: min(80%, 300px);
+    }
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vinyl-record,
+    .hero-content {
+        animation: none;
+    }
+}
