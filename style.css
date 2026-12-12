@@ -799,3 +799,15 @@ html {
         background-repeat: no-repeat;
     }
 }
+
+
+
+/* GSAP animation preparation */
+
+.hero-line {
+    display: block;
+}
+
+.gsap-ready .hero-content {
+    animation: none;
+}

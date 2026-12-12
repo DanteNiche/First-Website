@@ -65,3 +65,54 @@ function updateHeaderHeight() {
 updateHeaderHeight();
 
 new ResizeObserver(updateHeaderHeight).observe(header);
+
+
+
+// GSAP hero entrance animation
+
+if (typeof gsap !== "undefined") {
+
+    document.documentElement.classList.add("gsap-ready");
+
+    const motion = gsap.matchMedia();
+
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+
+        const heroTimeline = gsap.timeline({
+            defaults: {
+                duration: 0.65,
+                ease: "power3.out"
+            }
+        });
+
+        heroTimeline
+
+            .from(".hero-eyebrow", {
+                opacity: 0,
+                y: 15
+            }, 0)
+
+            .from(".hero-line", {
+                opacity: 0,
+                y: 35,
+                stagger: 0.15
+            }, 0.2)
+
+            .from(".hero-content p", {
+                opacity: 0,
+                y: 20
+            }, 0.65)
+
+            .from(".hero-actions a", {
+                opacity: 0,
+                stagger: 0.15
+            }, 0.8)
+
+            .from(".hero-visual", {
+                opacity: 0,
+                scale: 0.88,
+                duration: 1.1,
+                ease: "power2.out"
+            }, 0.25);
+    });
+}
