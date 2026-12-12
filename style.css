@@ -646,3 +646,30 @@ html {
         animation: none;
     }
 }
+
+
+/* Vinyl label details */
+
+.vinyl-label {
+    position: relative;
+}
+
+.vinyl-label::before {
+    content: "SIDE A";
+    position: absolute;
+    top: 17%;
+    color: #09090b;
+    font-size: clamp(8px, 1vw, 13px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.vinyl-label::after {
+    content: "";
+    position: absolute;
+    bottom: 19%;
+    width: 45%;
+    height: 3px;
+    background: #09090b;
+    border-radius: 2px;
+}
