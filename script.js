@@ -116,3 +116,89 @@ if (typeof gsap !== "undefined") {
             }, 0.25);
     });
 }
+
+
+
+// Interactive vinyl parallax
+
+if (typeof gsap !== "undefined") {
+
+    const vinylMotion = gsap.matchMedia();
+
+    vinylMotion.add(
+        "(min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+        () => {
+
+            const hero = document.querySelector("#home");
+            const visual = hero?.querySelector(".hero-visual");
+
+            if (!visual) return;
+
+            const position = { x: 0, y: 0 };
+
+            function renderPosition() {
+                visual.style.translate =
+                    `${position.x}px ${position.y}px`;
+            }
+
+            const moveX = gsap.quickTo(position, "x", {
+                duration: 0.6,
+                ease: "power3.out",
+                onUpdate: renderPosition
+            });
+
+            const moveY = gsap.quickTo(position, "y", {
+                duration: 0.6,
+                ease: "power3.out",
+                onUpdate: renderPosition
+            });
+
+            function handleMovement(event) {
+
+                if (event.pointerType === "touch") return;
+
+                const bounds = hero.getBoundingClientRect();
+
+                const x =
+                    (event.clientX - bounds.left) /
+                    bounds.width - 0.5;
+
+                const y =
+                    (event.clientY - bounds.top) /
+                    bounds.height - 0.5;
+
+                moveX(x * 36);
+                moveY(y * 24);
+            }
+
+            function resetPosition() {
+                moveX(0);
+                moveY(0);
+            }
+
+            hero.addEventListener(
+                "pointermove", handleMovement
+            );
+
+            hero.addEventListener(
+                "pointerleave", resetPosition
+            );
+
+            return () => {
+
+                hero.removeEventListener(
+                    "pointermove", handleMovement
+                );
+
+                hero.removeEventListener(
+                    "pointerleave", resetPosition
+                );
+
+                moveX.tween.kill();
+                moveY.tween.kill();
+
+                visual.style.removeProperty("translate");
+            };
+        }
+    );
+}
