@@ -743,3 +743,59 @@ html {
         font-size: 13px;
     }
 }
+
+
+
+/* Cinematic hero background */
+
+#home.hero {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9, 9, 11, 0.96) 0%,
+            rgba(9, 9, 11, 0.82) 40%,
+            rgba(9, 9, 11, 0.40) 100%
+        ),
+        radial-gradient(
+            ellipse at 80% 50%,
+            rgba(0, 155, 58, 0.20),
+            transparent 65%
+        ),
+        url("assets/dj-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Enhance foreground visibility */
+
+.vinyl-record {
+    box-shadow:
+        0 0 60px rgba(0, 0, 0, 0.85),
+        0 0 100px rgba(0, 155, 58, 0.20);
+}
+
+#home.hero h2 {
+    text-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* Mobile cinematic background */
+
+@media (max-width: 768px) {
+
+    #home.hero {
+        background:
+            linear-gradient(
+                180deg,
+                rgba(9, 9, 11, 0.88) 0%,
+                rgba(9, 9, 11, 0.72) 55%,
+                rgba(9, 9, 11, 0.65) 100%
+            ),
+            url("assets/dj-background.jpg");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
