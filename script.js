@@ -226,12 +226,12 @@ if (
             context.add("revealSection", (section) => {
 
                 gsap.fromTo(section, {
-                    opacity: 0.45,
-                    y: 24
+                    opacity: 0.2,
+                    y: 50
                 }, {
                     opacity: 1,
                     y: 0,
-                    duration: 0.75,
+                    duration: 0.9,
                     ease: "power3.out",
                     clearProps: "opacity,transform"
                 });
@@ -244,7 +244,7 @@ if (
 
                         if (
                             !entry.isIntersecting ||
-                            entry.intersectionRatio < 0.15
+                            entry.intersectionRatio < 0.25
                         ) return;
 
                         const section = entry.target;
@@ -263,7 +263,7 @@ if (
                     });
                 },
                 {
-                    threshold: 0.15
+                    threshold: 0.25
                 }
             );
 
