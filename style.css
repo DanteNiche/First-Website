@@ -811,3 +811,18 @@ html {
 .gsap-ready .hero-content {
     animation: none;
 }
+
+
+
+/* Active navigation indicators */
+
+header nav a {
+    transition: color 0.25s ease;
+}
+
+header nav a.is-active {
+    color: var(--gold);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}

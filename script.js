@@ -277,3 +277,103 @@ if (
         }
     );
 }
+
+
+
+// Active navigation indicators
+
+{
+    const navLinks = Array.from(
+        document.querySelectorAll('nav a[href^="#"]')
+    );
+
+    const pageSections = Array.from(
+        document.querySelectorAll("main > section[id]")
+    );
+
+    let updatePending = false;
+
+    function updateActiveNavigation() {
+
+        const headerHeight =
+            document.querySelector("header").offsetHeight;
+
+        const readingPosition = headerHeight + 40;
+
+        let activeSection = pageSections[0]?.id;
+
+        pageSections.forEach(section => {
+
+            if (
+                section.getBoundingClientRect().top
+                <= readingPosition
+            ) {
+                activeSection = section.id;
+            }
+        });
+
+        // Handle the bottom of the page
+
+        const page = document.scrollingElement;
+
+        if (
+            page.scrollHeight > page.clientHeight &&
+            page.scrollTop + page.clientHeight
+            >= page.scrollHeight - 5
+        ) {
+            activeSection =
+                pageSections[pageSections.length - 1]?.id;
+        }
+
+        // Update navigation links
+
+        navLinks.forEach(link => {
+
+            const isActive =
+                link.getAttribute("href") ===
+                `#${activeSection}`;
+
+            link.classList.toggle("is-active", isActive);
+
+            if (isActive) {
+                link.setAttribute(
+                    "aria-current", "location"
+                );
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+
+        updatePending = false;
+    }
+
+    function scheduleNavigationUpdate() {
+
+        if (!updatePending) {
+
+            updatePending = true;
+
+            requestAnimationFrame(
+                updateActiveNavigation
+            );
+        }
+    }
+
+    window.addEventListener(
+        "scroll",
+        scheduleNavigationUpdate,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        scheduleNavigationUpdate
+    );
+
+    window.addEventListener(
+        "load",
+        scheduleNavigationUpdate
+    );
+
+    updateActiveNavigation();
+}
