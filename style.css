@@ -230,15 +230,15 @@ a:focus-visible {
 
 /* Sequential destination highlight */
 
-section:not(#home):target {
+section:not(#home).destination-highlight {
     animation: sectionHighlight 1.8s ease 0.5s;
 }
 
-section:not(#home):target h2 {
+section:not(#home).destination-highlight h2 {
     animation: headingHighlight 1.2s ease 0.8s;
 }
 
-section:not(#home):target p {
+section:not(#home).destination-highlight p {
     animation: textHighlight 1.2s ease 1.1s;
 }
 
@@ -279,13 +279,13 @@ section:not(#home):target p {
 /* Reduced motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-    section:not(#home):target,
-    section:not(#home):target h2,
-    section:not(#home):target p {
+    section:not(#home).destination-highlight,
+    section:not(#home).destination-highlight h2,
+    section:not(#home).destination-highlight p {
         animation: none;
     }
 
-    section:not(#home):target {
+    section:not(#home).destination-highlight {
         border-color: var(--gold);
     }
 }

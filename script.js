@@ -377,3 +377,126 @@ if (
 
     updateActiveNavigation();
 }
+
+
+
+// Repeatable sequential destination highlights
+
+{
+    let pendingSection = null;
+    let highlightedSection = null;
+    let scrollTimer;
+    let highlightTimer;
+
+    function clearHighlight() {
+
+        clearTimeout(highlightTimer);
+
+        if (highlightedSection) {
+            highlightedSection.classList.remove(
+                "destination-highlight"
+            );
+
+            highlightedSection = null;
+        }
+    }
+
+    function playHighlight() {
+
+        if (!pendingSection) return;
+
+        const section = pendingSection;
+        pendingSection = null;
+
+        clearHighlight();
+
+        // Restart the animation
+
+        void section.offsetWidth;
+
+        section.classList.add(
+            "destination-highlight"
+        );
+
+        highlightedSection = section;
+
+        highlightTimer = setTimeout(() => {
+            clearHighlight();
+        }, 2500);
+    }
+
+    function waitForScroll() {
+
+        clearTimeout(scrollTimer);
+
+        if (pendingSection) {
+            scrollTimer = setTimeout(
+                playHighlight, 180
+            );
+        }
+    }
+
+    function prepareHighlight(hash) {
+
+        clearTimeout(scrollTimer);
+        clearHighlight();
+
+        pendingSection = null;
+
+        if (!hash || hash === "#home") return;
+
+        const section = document.getElementById(
+            hash.slice(1)
+        );
+
+        if (!section || !section.matches(
+            "main > section"
+        )) return;
+
+        pendingSection = section;
+
+        waitForScroll();
+    }
+
+    // Detect navigation clicks
+
+    document.addEventListener("click", event => {
+
+        const link = event.target.closest(
+            'a[href^="#"]'
+        );
+
+        if (
+            !link ||
+            event.defaultPrevented ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey
+        ) return;
+
+        prepareHighlight(
+            link.getAttribute("href")
+        );
+    });
+
+    // Detect when scrolling settles
+
+    window.addEventListener(
+        "scroll",
+        waitForScroll,
+        { passive: true }
+    );
+
+    // Support browser history navigation
+
+    window.addEventListener("hashchange", () => {
+        prepareHighlight(window.location.hash);
+    });
+
+    // Support direct section links
+
+    window.addEventListener("load", () => {
+        prepareHighlight(window.location.hash);
+    }, { once: true });
+}
