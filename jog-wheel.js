@@ -2,6 +2,8 @@
 (() => {
   if (customElements.get('dj-jog-wheel')) return;
 
+  const TOUCH_HOLD_MS = 250;
+  const TOUCH_SLOP_PX = 6;
   const PERIOD = 25000;                  // milliseconds per full revolution
   const RAD = Math.PI / 180;
   const TILT = Math.sin(39 * RAD);
@@ -86,7 +88,7 @@
           }
           .wheel {
             position:relative;width:100%;aspect-ratio:768/600;
-            touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;
+            touch-action:auto;cursor:default;user-select:none;-webkit-user-select:none;
             -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
             clip-path:ellipse(47% 43% at 50% 50%);outline:none;
           }
@@ -106,7 +108,7 @@
             ${displayArt()}
           </div>
         </div>
-        <span id="wheel-keys" hidden>Use the arrow keys to turn. Press Space to pause or resume automatic rotation.</span>`;
+        <span id="wheel-keys" hidden>On a touch screen, hold briefly and then drag to turn. Swipe normally to scroll. Use the arrow keys to turn, and Space to pause or resume automatic rotation.</span>`;
     }
 
     connectedCallback() {
@@ -124,10 +126,11 @@
       let automatic = !motion.matches;
       let rotation = 30, last = null, frame = 0;
       let pointer = null, previous = null, visible = true;
+      let touch = null, holdTimer = null;
       const cleanups = [];
-      function listen(el, type, fn) {
-        el.addEventListener(type, fn);
-        cleanups.push(() => el.removeEventListener(type, fn));
+      function listen(el, type, fn, options) {
+        el.addEventListener(type, fn, options);
+        cleanups.push(() => el.removeEventListener(type, fn, options));
       }
 
       function paint() {
@@ -160,10 +163,10 @@
       function sync() {
         cancelAnimationFrame(frame);
         last = null;
-        if (automatic && !housing.hidden && visible && !document.hidden && pointer === null) {
+        if (automatic && !housing.hidden && visible && !document.hidden && pointer === null && !touch?.engaged) {
           frame = requestAnimationFrame(animate);
         }
-        wheel.classList.toggle('dragging', pointer !== null);
+        wheel.classList.toggle('dragging', pointer !== null || Boolean(touch?.engaged));
         wheel.setAttribute('aria-label', automatic ? 'Jog wheel angle' : 'Jog wheel angle, automatic rotation paused');
       }
 
@@ -176,14 +179,17 @@
         return Math.hypot(x, y) < 25 ? null : Math.atan2(y, x);
       }
 
+      function moveAngle(from, to) {
+        if (from === null || to === null) return;
+        const delta = to - from;
+        rotation += Math.atan2(Math.sin(delta), Math.cos(delta)) / RAD;
+        paint();
+      }
+
       function turn(event) {
-        if (event.pointerId !== pointer) return;
+        if (pointer === null || event.pointerId !== pointer) return;
         const next = bearing(event);
-        if (next !== null && previous !== null) {
-          const delta = next - previous;
-          rotation += Math.atan2(Math.sin(delta), Math.cos(delta)) / RAD;
-          paint();
-        }
+        moveAngle(previous, next);
         previous = next;
       }
 
@@ -209,8 +215,88 @@
       sheet.src = RIM;
       reveal();
 
+      // Keep native scrolling and zoom available from the wheel on touchscreens.
+      // Only claim the gesture after a deliberate stationary hold. The first
+      // movement of a normal swipe is never cancelled.
+      function clearTouch(resume = true) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+        const engaged = touch?.engaged;
+        touch = null;
+        if (engaged && resume) sync();
+      }
+
+      listen(wheel, 'touchstart', event => {
+        if (event.touches.length !== 1 || pointer !== null || !visible || document.hidden) {
+          clearTouch();
+          return;
+        }
+        clearTouch();
+        const finger = event.changedTouches[0];
+        if (!finger) return;
+        const pending = {
+          id: finger.identifier, x: finger.clientX, y: finger.clientY,
+          last: {clientX: finger.clientX, clientY: finger.clientY},
+          engaged: false, previous: null
+        };
+        touch = pending;
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          if (touch !== pending || pointer !== null || !visible || document.hidden) return;
+          pending.engaged = true;
+          pending.previous = bearing(pending.last);
+          sync();
+        }, TOUCH_HOLD_MS);
+      }, {passive: true});
+
+      listen(wheel, 'touchmove', event => {
+        if (!touch) return;
+        if (event.touches.length !== 1 || !event.cancelable) {
+          clearTouch();
+          return;
+        }
+        const finger = Array.from(event.touches).find(t => t.identifier === touch.id);
+        if (!finger) {
+          clearTouch();
+          return;
+        }
+        if (!touch.engaged) {
+          if (Math.hypot(finger.clientX - touch.x, finger.clientY - touch.y) > TOUCH_SLOP_PX) {
+            clearTouch();
+          } else {
+            touch.last = {clientX: finger.clientX, clientY: finger.clientY};
+          }
+          return;
+        }
+        // This listener is intentionally non-passive. Only the held gesture
+        // cancels scrolling; a browser-owned scroll is allowed to continue.
+        event.preventDefault();
+        if (!event.defaultPrevented) {
+          clearTouch();
+          return;
+        }
+        const next = bearing(finger);
+        moveAngle(touch.previous, next);
+        touch.previous = next;
+      }, {passive: false});
+
+      listen(wheel, 'touchend', event => {
+        if (touch && !Array.from(event.touches).some(t => t.identifier === touch.id)) clearTouch();
+      }, {passive: true});
+      listen(wheel, 'touchcancel', () => clearTouch(), {passive: true});
+
+      // A second finger, including one outside the wheel, belongs to the native
+      // multi-touch gesture. Never trap it or keep the rotation paused.
+      listen(document, 'touchstart', event => {
+        if (event.touches.length > 1) clearTouch();
+      }, {capture: true, passive: true});
+      listen(window, 'scroll', () => clearTouch(), {passive: true});
+      listen(wheel, 'contextmenu', event => {
+        if (touch && event.cancelable) event.preventDefault();
+      });
+
       listen(wheel, 'pointerdown', event => {
-        if (pointer !== null || !event.isPrimary || event.button !== 0) return;
+        if (event.pointerType === 'touch' || touch !== null || pointer !== null || !event.isPrimary || event.button !== 0) return;
         wheel.setPointerCapture(event.pointerId);
         pointer = event.pointerId;
         previous = bearing(event);
@@ -220,14 +306,14 @@
       for (const type of ['pointerup','pointercancel','lostpointercapture']) {
         listen(wheel, type, release);
       }
-      listen(window, 'blur', () => release());
+      listen(window, 'blur', () => { clearTouch(); release(); });
       listen(document, 'visibilitychange', () => {
-        if (document.hidden) release();
+        if (document.hidden) { clearTouch(); release(); }
         sync();
       });
       listen(motion, 'change', () => { automatic = !motion.matches; sync(); });
       listen(wheel, 'keydown', event => {
-        if (pointer !== null) return;
+        if (pointer !== null || touch?.engaged) return;
         const shifts = {ArrowRight:15, ArrowLeft:-15, ArrowUp:15, ArrowDown:-15,
                         Home:-rotation, End:359-rotation};
         if (event.key === ' ') {
@@ -246,7 +332,7 @@
           const show = entries[entries.length - 1].isIntersecting;
           if (visible !== show) {
             visible = show;
-            if (!visible) release();
+            if (!visible) { clearTouch(); release(); }
             sync();
           }
         });
@@ -254,6 +340,7 @@
         cleanups.push(() => observer.disconnect());
       }
       this.cleanup = () => {
+        clearTouch(false);
         cleanups.forEach(fn => fn());
         cancelAnimationFrame(frame);
       };
