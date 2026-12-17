@@ -192,7 +192,7 @@
 [hidden] { display:none !important; }
 body { min-height:100vh; background:radial-gradient(ellipse at 85% 20%,#10291a88,transparent 52%),#090c0a; }
 .journey-preview { padding:9px 5%; background:#1e2116; border-bottom:1px solid #3f482c; color:#e5dba7; font-size:12px; text-align:center; }
-.journey-main { max-width:1210px; margin:auto; padding:clamp(23px,4vw,52px) 5% 70px; }
+.journey-main { max-width:1300px; margin:auto; padding:clamp(23px,4vw,52px) 5% 70px; }
 .journey-back { display:inline-flex; gap:8px; color:#c6cec7; font-size:14px; margin-bottom:21px; }
 .journey-back:hover { color:var(--gold); }
 .journey-head { margin-bottom:26px; }
@@ -209,7 +209,7 @@ body { min-height:100vh; background:radial-gradient(ellipse at 85% 20%,#10291a88
 .journey-info { border:1px solid #5b5429; border-left:3px solid var(--gold); background:#201f15; border-radius:8px; padding:16px 18px; margin:18px 0; }
 .journey-info strong { color:var(--gold); font-size:14px; }
 .journey-info p { color:#d0d4c7; font-size:14px; margin:5px 0 0; }
-.journey-rules-layout { display:grid; grid-template-columns:1fr minmax(230px,300px); gap:22px; align-items:start; }
+.journey-rules-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(230px,330px); gap:22px; align-items:start; }
 .journey-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:25px; align-items:center; }
 .journey-actions .dj-primary, .journey-actions .dj-secondary { min-height:50px; }
 .journey-role-select { display:flex; gap:12px; flex-wrap:wrap; margin-top:15px; }
@@ -243,7 +243,7 @@ button.date-option { cursor:pointer; }
 .selected-dates strong { color:var(--gold); font-size:13px; }
 .selected-dates ul { margin:8px 0 0 18px; font-size:13px; color:#d1ddcf; }
 .selected-dates a { color:var(--gold); font-size:12px; display:inline-block; margin-top:8px; text-decoration:underline; }
-.journey-form { max-width:780px; margin:0 auto; }
+.journey-form { width:100%; max-width:none; margin:0; }
 .journey-form .registration-fields { margin:16px 0; }
 .journey-form .registration-panel-head h3 { font-size:26px; }
 .journey-form-tabs { display:flex; gap:10px; margin-bottom:24px; }
@@ -285,4 +285,302 @@ button:disabled { cursor:not-allowed; opacity:.55; }
     .journey-form-tab { font-size:11px; padding:7px; }
     .journey-review dl { grid-template-columns:1fr; gap:4px; }
     .journey-review dd { margin-bottom:8px; }
+}
+
+
+/* Pre-registration introduction: shared 1300px desktop width and consistent progress layout. */
+.onboarding-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    grid-template-areas: "heading photo" "benefits photo" "actions actions";
+    column-gap: clamp(24px, 3.7vw, 50px);
+    row-gap: 20px;
+    align-items: start;
+}
+.onboarding-heading { grid-area: heading; margin-bottom: 0; min-width: 0; }
+.onboarding-heading h2 { font-size: clamp(35px, 4.05vw, 55px); line-height: 1.06; margin-bottom: 12px; }
+.onboarding-heading .registration-kicker { color: #bbc4bd; }
+.onboarding-heading > p:last-child { font-size: 16px; line-height: 1.6; }
+.onboarding-benefits { grid-area: benefits; min-width: 0; }
+.onboarding-benefits h3 { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
+.onboarding-benefits ul { list-style: none; padding: 0; }
+.onboarding-benefits li { display: flex; gap: 12px; align-items: flex-start; padding: 13px 0; border-top: 1px solid #364139; }
+.onboarding-benefits li::before {
+    content: "✓"; display: grid; place-items: center;
+    color: var(--gold); background: #ffda2114; border: 1px solid #ffda2140;
+    font-size: 13px; line-height: 1; width: 26px; height: 26px;
+    border-radius: 50%; flex: none; margin-top: 2px;
+}
+.onboarding-benefits li strong { display: block; font-size: 16px; color: var(--white); margin-bottom: 3px; }
+.onboarding-benefits li p { color: #bcc8bf; font-size: 14px; line-height: 1.55; }
+.onboarding-fineprint { color: #b1bdb3; font-size: 12px; line-height: 1.5; margin-top: 6px; }
+.onboarding-photo {
+    grid-area: photo; margin: 0; position: relative; min-width: 0;
+    align-self: stretch; display: flex; flex-direction: column;
+    border: 1px solid #3b4c40; border-radius: 12px;
+    background: #101612; overflow: hidden; min-height: 320px;
+    box-shadow: 0 16px 48px #0003;
+}
+.onboarding-photo img { display: block; flex: 1; width: 100%; height: 0; min-height: 290px; object-fit: cover; object-position: 64% center; filter: brightness(.86) saturate(.88); }
+[data-view="host-intro"] .onboarding-photo img { object-position: 52% center; filter: brightness(.81) saturate(.86); }
+.onboarding-photo figcaption { font-size: 11px; line-height: 1.4; padding: 8px 12px; color: #b4c0b7; }
+.onboarding-photo figcaption a { text-decoration: underline; text-underline-offset: 2px; }
+.onboarding-photo figcaption a:hover { color: var(--gold); }
+.onboarding-actions {
+    grid-area: actions; display: flex; align-items: center; gap: 22px;
+    border: 1px solid #3c4635; border-radius: 10px; padding: 16px 18px;
+    background: #151b15;
+}
+.onboarding-next { flex: 1; color: #c2cec5; font-size: 14px; line-height: 1.55; }
+.onboarding-next strong { color: var(--gold); }
+.onboarding-continue { flex: none; min-height: 48px; gap: 14px; }
+main h2[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 800px) {
+    .onboarding-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "heading" "photo" "benefits" "actions";
+        row-gap: 20px;
+    }
+    .onboarding-heading h2 { font-size: clamp(35px, 8.3vw, 44px); }
+    .onboarding-photo { min-height: 0; }
+    .onboarding-photo img { flex: none; min-height: 0; height: auto; aspect-ratio: 16/10; }
+    .onboarding-actions { flex-direction: column; align-items: stretch; gap: 14px; }
+    .onboarding-continue { width: 100%; }
+}
+
+@media (min-width: 801px) {
+    .calendar-day { aspect-ratio:auto; min-height:58px; height:clamp(60px,5.25vw,76px); }
+}
+
+/* Compact introductions: the full promotional content is readable on laptop screens.
+   No fixed page height, hidden copy, or zoom reduction. Taller content can scroll. */
+.onboarding-copy, .onboarding-visual { display: contents; }
+@media (min-width: 1001px) {
+    .journey-onboarding {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        align-items: center;
+        column-gap: 28px;
+        row-gap: 16px;
+        padding-top: 18px;
+        padding-bottom: 24px;
+    }
+    .journey-onboarding > .journey-back { margin: 0; justify-self: start; }
+    .journey-onboarding > .journey-progress { margin: 0; width: 100%; }
+    .journey-onboarding > .journey-progress li { padding: 5px 0 2px; line-height: 1.3; }
+    .onboarding-layout {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+        grid-template-areas: none;
+        gap: clamp(22px, 3vw, 40px);
+        align-items: start;
+    }
+    .onboarding-copy, .onboarding-visual {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+    }
+    .onboarding-heading .registration-kicker { margin-bottom: 5px; }
+    .onboarding-heading h2 {
+        font-size: clamp(32px, 3vw, 43px);
+        line-height: 1.1;
+        margin-bottom: 8px;
+        letter-spacing: -.035em;
+    }
+    .onboarding-heading > p:last-child { font-size: 15px; line-height: 1.45; }
+    .onboarding-benefits h3 { font-size: 19px; margin-bottom: 5px; }
+    .onboarding-benefits li { padding: 8px 0; gap: 9px; }
+    .onboarding-benefits li strong { font-size: 15px; line-height: 1.35; margin: 0 0 3px; }
+    .onboarding-benefits li p { font-size: 14px; line-height: 1.42; }
+    .onboarding-benefits li::before { width: 23px; height: 23px; }
+    .onboarding-fineprint { margin-top: 4px; line-height: 1.42; }
+    .onboarding-photo { min-height: 0; align-self: auto; }
+    .onboarding-photo img {
+        flex: none;
+        min-height: 0;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-position: 58% 43%;
+    }
+    [data-view="host-intro"] .onboarding-photo img { object-position: 50% 72%; }
+    .onboarding-photo figcaption { padding: 6px 10px; }
+    .onboarding-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px 14px;
+    }
+    .onboarding-next { font-size: 13px; line-height: 1.45; }
+    .onboarding-continue { width: 100%; min-height: 44px; padding: 9px 15px; }
+}
+@media (min-width: 1001px) and (max-height: 730px) {
+    .journey-onboarding { padding-top: 12px; row-gap: 12px; }
+    .onboarding-layout { column-gap: 32px; }
+    .onboarding-copy, .onboarding-visual { gap: 10px; }
+    .onboarding-photo img { height: clamp(195px, 35vh, 252px); aspect-ratio: auto; }
+    .onboarding-heading h2 { font-size: clamp(30px, 2.85vw, 40px); }
+    .onboarding-benefits li { padding: 7px 0; }
+    .onboarding-actions { padding: 10px 12px; gap: 8px; }
+}
+
+/* Shared journey rhythm: match the approved introduction at every subsequent step.
+   These selectors intentionally leave the two introductions and the homepage unchanged. */
+.journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) {
+    padding-top: 18px;
+    padding-bottom: 40px;
+}
+.journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-back {
+    margin-bottom: 12px;
+}
+.journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-progress {
+    margin-bottom: 16px;
+}
+.journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-progress li {
+    padding: 5px 0 2px;
+    line-height: 1.3;
+}
+.journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-head {
+    margin-bottom: 16px;
+}
+.journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-head .registration-kicker {
+    margin-bottom: 5px;
+}
+.journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-head h2 {
+    font-size: clamp(32px, 4vw, 43px);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    margin-bottom: 8px;
+}
+.journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-head p:not(.registration-kicker) {
+    font-size: 15px;
+    line-height: 1.45;
+}
+.journey-main[data-view$="-rules"] .journey-card {
+    padding: clamp(18px, 2vw, 24px);
+}
+.journey-main[data-view$="-rules"] .journey-info {
+    padding: 12px 14px;
+    margin: 14px 0;
+}
+.journey-main[data-view$="-rules"] .journey-actions { margin-top: 16px; }
+.journey-main[data-view="calendar"] > .journey-info {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+}
+.journey-main[data-view="calendar"] > .journey-info p { margin-top: 3px; line-height: 1.45; }
+.journey-main[data-view="calendar"] .journey-cal-layout > .journey-card {
+    padding: clamp(15px, 1.6vw, 21px);
+}
+.journey-main[data-view="calendar"] .journey-month-head { margin-bottom: 10px; }
+.journey-main[data-view="calendar"] .calendar-legend { margin-top: 10px; }
+.journey-main[data-view="calendar"] #date-list { margin-top: 10px; gap: 7px; }
+.journey-main[data-view="calendar"] .date-option { padding: 10px; }
+.journey-main[data-view="calendar"] .date-count { margin-top: 12px; }
+.journey-main[data-view="calendar"] .journey-cal-layout .journey-actions { margin-top: 14px; }
+.journey-main[data-view$="-details"] .journey-form {
+    padding: clamp(16px, 1.8vw, 24px);
+}
+.journey-main[data-view$="-details"] .selected-dates {
+    padding: 10px 13px;
+    margin-bottom: 14px;
+}
+.journey-main[data-view$="-details"] .selected-dates ul {
+    margin-top: 4px;
+    line-height: 1.5;
+}
+.journey-main[data-view$="-details"] .selected-dates a { margin-top: 6px; }
+.journey-main[data-view$="-details"] .journey-form-tabs { margin-bottom: 14px; }
+.journey-main[data-view$="-details"] .registration-panel-head { margin-bottom: 12px; gap: 9px; }
+.journey-main[data-view$="-details"] .registration-panel-head h3 {
+    font-size: 23px;
+    line-height: 1.25;
+    margin-bottom: 4px;
+}
+.journey-main[data-view$="-details"] .registration-panel-head p { line-height: 1.45; }
+.journey-main[data-view$="-details"] .registration-fields { margin: 12px 0; }
+.journey-main[data-view$="-details"] .registration-controls { margin-top: 22px; padding-top: 16px; }
+
+@media (min-width: 1001px) {
+    .journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        align-items: start;
+        column-gap: 28px;
+        row-gap: 16px;
+    }
+    .journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-back {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+        justify-self: start;
+        margin: 0;
+    }
+    .journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-progress {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+        margin: 0;
+        width: 100%;
+    }
+    .journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-head {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-bottom: 0;
+    }
+    .journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > :is(.journey-rules-layout, .journey-cal-layout, .journey-form) {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+    /* Date notice sits beside the calendar heading so actual dates start much higher. */
+    .journey-main[data-view="calendar"] > .journey-head {
+        grid-column: 1;
+        align-self: center;
+    }
+    .journey-main[data-view="calendar"] > .journey-info {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0;
+        align-self: center;
+    }
+    .journey-main[data-view="calendar"] .calendar-day {
+        aspect-ratio: auto;
+        height: clamp(44px, 7.5vh, 62px);
+        min-height: 44px;
+    }
+    .journey-main[data-view="calendar"] .calendar-weekday { padding: 2px 0; }
+    .journey-main[data-view$="-details"] .selected-dates {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 3px 16px;
+        align-items: start;
+    }
+    .journey-main[data-view$="-details"] .selected-dates strong { grid-column: 1; grid-row: 1; }
+    .journey-main[data-view$="-details"] .selected-dates ul {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-top: 0;
+    }
+    .journey-main[data-view$="-details"] .selected-dates a {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0;
+        white-space: nowrap;
+    }
+}
+@media (min-width: 1001px) and (max-height: 730px) {
+    .journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) {
+        padding-top: 12px;
+        row-gap: 12px;
+    }
+    .journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-head h2 {
+        font-size: clamp(30px, 2.85vw, 40px);
+    }
+    .journey-main[data-view="calendar"] .journey-cal-layout > .journey-card { padding: 15px 17px; }
+}
+@media (max-width: 600px) {
+    .journey-main:is([data-view$="-rules"], [data-view="calendar"], [data-view$="-details"]) > .journey-head h2 {
+        font-size: clamp(30px, 8vw, 38px);
+    }
+    .journey-main[data-view$="-details"] .journey-form-tabs { gap: 6px; }
 }
