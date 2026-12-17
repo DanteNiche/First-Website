@@ -87,7 +87,7 @@ function destination(hash) {
 }
 
 // Active navigation indicators
-const navLinks = Array.from(navigation.querySelectorAll('a[href^="#"]'));
+const navLinks = Array.from(navigation.querySelectorAll('a[href^="#"], a[data-home-section]'));
 const pageSections = Array.from(document.querySelectorAll("main > section[id]"));
 let updatePending = false;
 let chosen = destination(window.location.hash);
@@ -111,7 +111,7 @@ function updateActiveNavigation() {
     }
 
     for (const link of navLinks) {
-        const selected = link.getAttribute("href") === "#" + active.id;
+        const selected = (link.dataset.homeSection || link.getAttribute("href")?.slice(1)) === active.id;
         link.classList.toggle("is-active", selected);
         if (selected) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
